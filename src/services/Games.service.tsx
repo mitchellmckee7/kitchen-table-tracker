@@ -40,3 +40,25 @@ export async function getGames(metagameId: number) {
     throw error;
   }
 }
+
+// Deletes the given game
+export async function deleteGame(gameId: number) {
+  try {
+    const params = new URLSearchParams({ gameId: gameId.toString() });
+    const response = await fetch(`${baseUrl}?${params.toString()}`, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error("Network response failed");
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("Error:", error);
+    throw error;
+  }
+}

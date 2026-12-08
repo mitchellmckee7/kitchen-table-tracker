@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useParams } from 'react-router';
 import type { CreateGamePayload, Game } from '../models/IGame';
 import '../styles/App.css';
-import { createGame } from '../services/Games.service';
+import { createGame, deleteGame } from '../services/Games.service';
 
 type Props = {
   Games: Game[];
@@ -25,6 +25,15 @@ function History({ Games, onSave }: Props) {
 
   const toggleAddGame = () => {
     setShowAddGame((currentValue) => !currentValue);
+  };
+
+  const handleDeleteGame = async (gameId: number) => {
+    try {
+      const data = await deleteGame(gameId);
+      onSave();
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   const handleAddGame = async (e: FormEvent<HTMLFormElement>) => {
@@ -180,9 +189,7 @@ function History({ Games, onSave }: Props) {
       {Games.map((game) => (
         <div key={game.id} className="match-item">
           <div>{game.seat1}</div>
-          <div>{game.seat2}</div>
-          <div>{game.seat3}</div>
-          <div>{game.seat4}</div>
+          <button onClick={() => handleDeleteGame(game.id)}>Delete</button>
         </div>
       ))}
     </div>
