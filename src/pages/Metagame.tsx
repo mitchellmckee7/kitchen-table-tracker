@@ -6,7 +6,7 @@ import Legend from '../components/Legend';
 import History from '../components/History';
 import Filters from '../components/Filters';
 import type { Game } from '../models/IGame';
-import { getGamesInMeta } from '../services/Metagames.service';
+import { getGames } from '../services/Games.service';
 
 function Metagame() {
   let params = useParams();
@@ -16,7 +16,7 @@ function Metagame() {
 
   const handleGetGames = async () => {
     try {
-      const data = await getGamesInMeta(Number(params.metagameId));
+      const data = await getGames(Number(params.metagameId));
       setGames(data);
     } catch (err) {
       console.error(err);
@@ -53,7 +53,7 @@ function Metagame() {
               <Legend threshold={value}></Legend>
             </div>
           </div>
-        <History Games={games}></History>
+        <History Games={games} onSave={handleGetGames}></History>
     </>
   )
 }
