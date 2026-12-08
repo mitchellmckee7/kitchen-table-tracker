@@ -4,15 +4,12 @@ import { createMetagame } from "../services/Metagames.service";
 
 function Search() {
   const [query, setQuery] = useState("");
-
-  const [message, setMessage] = useState([]);
   
   const handleAddMeta = async () => {
     if (query === "" || Number.isNaN(Number(query))) return;
 
     try {
       const data = await createMetagame(Number(query));
-      setMessage(data.message);
     } catch (err) {
       console.error(err);
     }

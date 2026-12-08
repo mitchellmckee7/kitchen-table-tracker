@@ -1,17 +1,20 @@
-import history from "../assets/games.json";
-import "../styles/App.css";
 import type { Game } from "../models/IGame";
+import "../styles/App.css";
 
-function Legend( ) {
-  const games:Game[] = history;
+type Props = {
+  Games: Game[];
+};
 
+function Legend( { Games } : Props ) {
   return (
     <div className="legend-container">
       <h2>Match History</h2>
-      {games.map(game => (
+      {Games.map(game => (
         <div key={game.id} className="match-item">
-          <div>{game.players[game.winner]} won!</div>
-          <div>Pod: {game.players.toSpliced(game.winner, 1).map(game => game + '; ' )}</div>
+          <div>{game.seat1}</div>
+          <div>{game.seat2}</div>
+          <div>{game.seat3}</div>
+          <div>{game.seat4}</div>
         </div>
       ))}
     </div>

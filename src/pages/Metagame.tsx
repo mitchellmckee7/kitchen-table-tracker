@@ -1,14 +1,31 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from "react-router";
 import '../styles/App.css';
 import Pie from '../components/Pie';
 import Legend from '../components/Legend';
 import History from '../components/History';
 import Filters from '../components/Filters';
+import { getGames } from "../services/Games.service";
+import type { Game } from '../models/IGame';
 
 function Metagame() {
-  const [value, setValue] = useState(30);
   let params = useParams();
+  const [value, setValue] = useState(30);
+  const [games, setGames] = useState<Game[]>([])
+  
+
+  const handleGetGames = async () => {
+    try {
+      const data = await getGames(Number(params.metagameId));
+      setGames(data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  useEffect(() => {
+    handleGetGames();
+  }, []);
 
   return (
     <>
@@ -36,7 +53,7 @@ function Metagame() {
               <Legend threshold={value}></Legend>
             </div>
           </div>
-        <History></History>
+        <History Games={games}></History>
     </>
   )
 }

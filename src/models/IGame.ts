@@ -1,7 +1,11 @@
 export interface Game {
   id: number;
-  players: string[];
+  metagameId: number;
   winner: number;
+  seat1: string;
+  seat2: string;
+  seat3: string;
+  seat4: string;
   seatOrder: boolean;
   date: string;
   length: number;

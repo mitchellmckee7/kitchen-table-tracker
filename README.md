@@ -36,8 +36,8 @@ Stores information about individual metagames.
 | --- | --- | --- |
 | `id` | INT (PK) | Primary key |
 | `name` | VARCHAR | Metagame name |
-| `image` | VARCHAR | Cutom Image URL |
 | `color` | VARCHAR | Custom color |
+| `image` | VARCHAR | Cutom Image URL |
 | `description` | TEXT | Metagame description |
 
 ### Games
@@ -48,13 +48,14 @@ Stores individual games associated with a metagame.
 | --- | --- | --- |
 | `id` | INT (PK) | Primary key |
 | `metagame` | INT (FK) | References `Metagames.id` |
-| `calendar` | DATE | Game date (YYYY-MM-DD) |
-| `minutes` | INT | Game duration in minutes |
 | `winner` | INT | Seat Number of Winner |
 | `seat1` | VARCHAR | Player seated at seat 1 |
 | `seat2` | VARCHAR | Player seated at seat 2 |
 | `seat3` | VARCHAR | Player seated at seat 3 |
 | `seat4` | VARCHAR | Player seated at seat 4 |
+| `calendar` | DATE | Game date (YYYY-MM-DD) |
+| `minutes` | INT | Game duration in minutes |
+| `description` | TEXT | Deck description |
 
 ### Decks
 
@@ -65,9 +66,9 @@ Stores deck information associated with a metagame.
 | `id` | INT (PK) | Primary key |
 | `metagame` | INT (FK) | References `Metagames.id` |
 | `name` | VARCHAR | Deck name |
-| `decklist` | VARCHAR | Custom Decklist URL |
-| `image` | VARCHAR | Custom Image URL |
 | `color` | VARCHAR | Custom color |
+| `image` | VARCHAR | Custom Image URL |
+| `decklist` | VARCHAR | Custom Decklist URL |
 | `description` | TEXT | Deck description |
 
 ### Database Relationships
