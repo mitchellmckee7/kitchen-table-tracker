@@ -10,3 +10,5 @@ export interface Game {
   date: string;
   length: number;
 }
+
+export type CreateGamePayload = Omit<Game, 'id'>;

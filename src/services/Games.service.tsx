@@ -1,7 +1,29 @@
+import type { CreateGamePayload, Game } from "../models/IGame";
+
 const baseUrl = "https://i5jyyj6c4h.execute-api.us-east-2.amazonaws.com/Dev/games";
 
-export async function getGames(metagameId: number) {
-    const response = await fetch(`${baseUrl}/${encodeURIComponent(metagameId)}`);
+// ----- CRUD Operations for the Games Table -----
+
+// CREATE: Creates a new Game for the given metagame
+export async function createGame(payload: CreateGamePayload): Promise<Game> {
+  const response = await fetch(baseUrl, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to create game (HTTP ${response.status})`);
+  }
+
+  return response.json();
+}
+
+// READ: Gets all games in the database
+export async function getGames() {
+    const response = await fetch(baseUrl);
 
     if (!response.ok) {
         throw new Error(`HTTP error! Status: ${response.status}`);
@@ -10,22 +32,35 @@ export async function getGames(metagameId: number) {
     return await response.json();
 }
 
-export async function createGame(gameId: number) {
-    const response = await fetch(
-        `${baseUrl}/${gameId}`, {
-        method: 'POST',
-        headers: {
-        'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({"gameId":gameId}),
-    })
-        .then((response) => {
-        if (!response.ok) throw new Error('Network response failed');
-        return response.json();
-        })
-        .catch((error) => {
-        console.error('Error:', error);
-        });
+// UPDATE: Update the given game (winner, date, length, etc...)
+export async function updateGame(gameId: number, payload: CreateGamePayload): Promise<Game> {
+  const response = await fetch(`${baseUrl}/${gameId}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
 
-    return await response;
+  if (!response.ok) {
+    throw new Error(`Failed to create game (HTTP ${response.status})`);
+  }
+
+  return response.json();
+}
+
+// DELETE: Deletes the given gameId
+export async function deleteGame(gameId: number): Promise<Game> {
+  const response = await fetch(`${baseUrl}/${gameId}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+    }
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to create game (HTTP ${response.status})`);
+  }
+
+  return response.json();
 }

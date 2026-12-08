@@ -5,8 +5,8 @@ import Pie from '../components/Pie';
 import Legend from '../components/Legend';
 import History from '../components/History';
 import Filters from '../components/Filters';
-import { getGames } from "../services/Games.service";
 import type { Game } from '../models/IGame';
+import { getGamesInMeta } from '../services/Metagames.service';
 
 function Metagame() {
   let params = useParams();
@@ -16,7 +16,7 @@ function Metagame() {
 
   const handleGetGames = async () => {
     try {
-      const data = await getGames(Number(params.metagameId));
+      const data = await getGamesInMeta(Number(params.metagameId));
       setGames(data);
     } catch (err) {
       console.error(err);

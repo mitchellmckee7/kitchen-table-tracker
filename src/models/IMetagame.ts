@@ -5,3 +5,5 @@ export interface Metagame {
   color: string;
   description: string;
 }
+
+export type CreateMetagamePayload = Omit<Metagame, 'id'>;
