@@ -7,7 +7,7 @@ export interface Game {
   seat3: string;
   seat4: string;
   seatOrder: boolean;
-  date: string;
+  calendar: string;
   length: number;
 }
 

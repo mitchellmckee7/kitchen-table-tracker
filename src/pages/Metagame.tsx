@@ -6,15 +6,30 @@ import Legend from '../components/Legend';
 import History from '../components/History';
 import Filters from '../components/Filters';
 import type { Game } from '../models/IGame';
+import type { Metagame } from '../models/IMetagame';
 import { getGames } from '../services/Games.service';
+import { getMetagame } from '../services/Metagames.service';
 
-function Metagame() {
+function Metagames() {
   let params = useParams();
-  const [value, setValue] = useState(30);
+  const [metagame, setMetagame] = useState<Metagame>()
   const [games, setGames] = useState<Game[]>([])
-  
+  const [date, setDate] = useState<string>('');
 
-  const handleGetGames = async () => {
+  const getMetagameData = async () => {
+    if (!params.metagameId) return;
+
+    try {
+      const data = await getMetagame(Number(params.metagameId));
+      if (data.id) {
+        setMetagame(data)
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const getAllGames = async () => {
     try {
       const data = await getGames(Number(params.metagameId));
       setGames(data);
@@ -24,38 +39,41 @@ function Metagame() {
   };
 
   useEffect(() => {
-    handleGetGames();
+    getMetagameData();
+    getAllGames();
   }, []);
 
   return (
     <>
         <div className='heading'>
-          <h2>{params.metagameId}</h2>
+          <h2>{metagame?.name || params.metagameId}</h2>
         </div>
           <div className='chart-container'>
             <div className='filters'>
-              <div className='slider'>
-                <Filters value={value}></Filters>
-                <input
-                  id='slider'
-                  type='range'
-                  min={0}
-                  max={30}
-                  value={value}
-                  onChange={(e) => setValue(parseInt(e.target.value))}
-                ></input>
-              </div>
+              <Filters title='Appeared in at least'></Filters>
+              <Filters title='Has won at least'></Filters>
+              <div>
+                <label>
+                  Has appeared since
+                  <input
+                    type="date"
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    required
+                  />
+                </label>
+            </div>
             </div>
             <div className='chart-item'>
-              <Pie threshold={value}></Pie> 
+              <Pie threshold={0}></Pie> 
             </div>
             <div className='chart-item'>            
-              <Legend threshold={value}></Legend>
+              <Legend threshold={0}></Legend>
             </div>
           </div>
-        <History Games={games} onSave={handleGetGames}></History>
+        <History Games={games} onSave={getAllGames}></History>
     </>
   )
 }
 
-export default Metagame
+export default Metagames

@@ -29,7 +29,7 @@ function History({ Games, onSave }: Props) {
 
   const handleDeleteGame = async (gameId: number) => {
     try {
-      const data = await deleteGame(gameId);
+      await deleteGame(gameId);
       onSave();
     } catch (err) {
       console.error(err);
@@ -47,7 +47,7 @@ function History({ Games, onSave }: Props) {
       seat3,
       seat4,
       seatOrder,
-      date,
+      calendar: date,
       length,
     };
 
@@ -55,7 +55,6 @@ function History({ Games, onSave }: Props) {
       const data = await createGame(newGame);
       onSave();
       console.log('Game created:', data);
-
       
       // Reset form and hide it after successful submission
       setSeat1('');
@@ -138,6 +137,7 @@ function History({ Games, onSave }: Props) {
                 value={winner}
                 onChange={(e) => setWinner(Number(e.target.value))}
               >
+                <option value={0}>Draw</option>
                 <option value={1}>Seat 1</option>
                 <option value={2}>Seat 2</option>
                 <option value={3}>Seat 3</option>
@@ -188,8 +188,17 @@ function History({ Games, onSave }: Props) {
 
       {Games.map((game) => (
         <div key={game.id} className="match-item">
-          <div>{game.seat1}</div>
-          <button onClick={() => handleDeleteGame(game.id)}>Delete</button>
+          <div className='match-item-header'>
+            <div>{game.calendar.split('T')[0]}</div>
+            <button className='delete-btn' onClick={() => handleDeleteGame(game.id)}>X</button>
+          </div>
+          <div className='players-container'>
+            <div className='player'>{game.seat1}</div>
+            <div className='player'>{game.seat2}</div>
+            <div className='player'>{game.seat3}</div>
+            <div className='player'>{game.seat4}</div>
+          </div>
+          
         </div>
       ))}
     </div>

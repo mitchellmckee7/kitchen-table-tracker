@@ -1,13 +1,25 @@
+import { useState } from "react";
 import "../styles/App.css";
 
 type Props = {
-  value: number;
+  title: string
 };
 
-function Filters( { value }: Props ) {
+function Filters( {title} : Props ) {
+  const [value, setValue] = useState(30);
 
   return (
-    <label htmlFor='slider'>Minimum Games Played: {value}</label>
+    <div className='slider'>
+      <label htmlFor='slider'>{title} {value} games</label>
+      <input
+        id='slider'
+        type='range'
+        min={0}
+        max={30}
+        value={value}
+        onChange={(e) => setValue(parseInt(e.target.value))}
+      ></input>
+    </div>
   );
 }
 

@@ -3,29 +3,31 @@
   margin: 16px;
   padding-left: 64px;
   height: 64px;
-  width: 304px;
+  width: 66vw;
 }
 
 .chart-container {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  border: 1px solid;
-
+  border: 1px solid red;
 }
 
 .chart-item {
-  flex: 1 1 250px;
-  border: 1px solid;
+  flex: 1 1 max-width(280px);
+  min-width: 280px;
+  border: 1px solid blue;
 }
 .filters {
+  border: 1px solid green;
+  width: 240px;
   display: flex;
   flex-direction: column;
 }
 
 .slider {
   display: grid;
-  width: 200px;
+  width: 220px;
 }
 
 .legend-item {
@@ -61,4 +63,25 @@
   height: 40px;
   padding: 20px;
   margin: 20px;
+}
+
+.match-item-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.delete-btn {
+  width: 24px;
+  height: 24px;
+  border: 2px solid darkred;
+}
+
+.players-container {
+  display: flex;
+}
+
+.player {
+  width: 64px;
+  text-wrap: truncate;
 }
