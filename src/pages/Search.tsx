@@ -49,26 +49,30 @@ function Search() {
   };
 
   return (
-    <>
-      <h2>Kitchen Table Tracker</h2>
-      <label htmlFor="metagame">What is the name of your metagame?</label>
-      <input
-        id="metagame"
-        type="text"
-        placeholder="Enter metagame name"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
-      <button onClick={addMetagame}>Add Meta</button>
-      <div>
-        <div onClick={handleDeleteGame}>
-          Delete Metagame: 
-          {metagame}
-        </div>
-        <button onClick={searchMetagames}>Search</button>
+    <div className='search-page'>
+      <div className='heading'>
+        <h2>Kitchen Table Tracker</h2>
       </div>
-      <Link to={`/metagame/${encodeURIComponent(metagame)}`}>Go</Link>
-    </>
+      <div className='search-controls'>
+        <div className='search-btn'>What is the name of your metagame?</div>
+        <input
+          id="metagame"
+          type="text"
+          className='search-btn'
+          placeholder="Enter metagame name"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        <button className='search-btn' onClick={searchMetagames}>Search</button>
+        <Link to={`/metagame/${encodeURIComponent(metagame)}`}>Go</Link>
+      </div>
+      <div className='search-controls'>
+        <button className='search-btn' onClick={addMetagame}>Add Meta</button>
+        <button onClick={handleDeleteGame}>
+          Delete Metagame: {metagame}
+        </button>
+      </div>
+    </div>
   );
 }
 

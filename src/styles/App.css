@@ -1,9 +1,27 @@
 .heading {
+  display: flex;
+  justify-content: center;
   border: solid 1px gray;
   margin: 16px;
-  padding-left: 64px;
   height: 64px;
   width: 66vw;
+}
+
+.search-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.search-controls {
+  border: 1px solid blue;
+  padding: 4px;
+  margin: 4px;
+}
+
+.search-btn {
+  padding-right: 4px;
+  margin-right: 4px;
 }
 
 .chart-container {
@@ -57,12 +75,19 @@
   border: 1px solid;
 }
 
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 80vw;
+}
+
 .match-item {
   border: 1px solid;
-  width: 280px;
-  height: 40px;
-  padding: 20px;
-  margin: 20px;
+  width: 75vw;
+  height: 80px;
+  padding: 8px;
+  margin: 8px;
 }
 
 .match-item-header {
@@ -83,5 +108,9 @@
 
 .player {
   width: 64px;
+  height: 40px;
+  padding: 4px;
+  margin: 4px;
+  border: 1px solid teal;
   text-wrap: truncate;
 }

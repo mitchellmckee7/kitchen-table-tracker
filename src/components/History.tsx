@@ -48,7 +48,7 @@ function History({ Games, onSave }: Props) {
       seat4,
       seatOrder,
       calendar: date,
-      length,
+      minutes: length,
     };
 
     try {
@@ -72,11 +72,13 @@ function History({ Games, onSave }: Props) {
   };
 
   return (
-    <div className="legend-container">
-      <h2>Match History</h2>
-      <button type="button" onClick={toggleAddGame}>
-        {showAddGame ? 'Cancel' : 'Add Game'}
-      </button>
+    <div>
+      <div className="history-header">
+        <h2>Match History</h2>
+        <button className='delete-btn' type="button" onClick={toggleAddGame}>
+          {showAddGame ? 'X' : '+'}
+        </button>
+      </div>
 
       {showAddGame && (
         <form onSubmit={handleAddGame} className="add-game-form">
@@ -190,6 +192,7 @@ function History({ Games, onSave }: Props) {
         <div key={game.id} className="match-item">
           <div className='match-item-header'>
             <div>{game.calendar.split('T')[0]}</div>
+            <div>{game.minutes} minutes</div>
             <button className='delete-btn' onClick={() => handleDeleteGame(game.id)}>X</button>
           </div>
           <div className='players-container'>

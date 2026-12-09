@@ -8,7 +8,7 @@ export interface Game {
   seat4: string;
   seatOrder: boolean;
   calendar: string;
-  length: number;
+  minutes: number;
 }
 
 export type CreateGamePayload = Omit<Game, 'id'>;
