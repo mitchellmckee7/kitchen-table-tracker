@@ -4,7 +4,6 @@ import '../styles/App.css';
 import Pie from '../components/Pie';
 import Legend from '../components/Legend';
 import History from '../components/History';
-import Filters from '../components/Filters';
 import type { Game } from '../models/IGame';
 import type { Metagame } from '../models/IMetagame';
 import { getGames } from '../services/Games.service';
@@ -12,8 +11,11 @@ import { getMetagame } from '../services/Metagames.service';
 
 function Metagames() {
   let params = useParams();
-  const [metagame, setMetagame] = useState<Metagame>()
-  const [games, setGames] = useState<Game[]>([])
+  const [metagame, setMetagame] = useState<Metagame>();
+  const [games, setGames] = useState<Game[]>([]);
+  const [gamesWon, setGamesWon] = useState(0);
+  const [gameAppearances, setGameAppearances] = useState(0);
+  const [selected, setSelected] = useState('apple');
   const [date, setDate] = useState<string>('');
 
   const getMetagameData = async () => {
@@ -21,7 +23,7 @@ function Metagames() {
 
     try {
       const data = await getMetagame(Number(params.metagameId));
-      if (data.id) {
+      if (data.name) {
         setMetagame(data)
       }
     } catch (err) {
@@ -50,19 +52,29 @@ function Metagames() {
         </div>
           <div className='chart-container'>
             <div className='filters'>
-              <Filters title='Appeared in at least'></Filters>
-              <Filters title='Has won at least'></Filters>
+              <div className='slider'>
+                <div>Has won at least {gamesWon} games</div>
+                <input id='slider' type='range' min={0} max={30} value={gamesWon}
+                  onChange={(e) => setGamesWon(parseInt(e.target.value))}></input>
+              </div>
+              <div className='slider'>
+                <div>Has appeared in at least {gameAppearances} games</div>
+                <input id='slider' type='range' min={0} max={30} value={gameAppearances}
+                  onChange={(e) => setGameAppearances(parseInt(e.target.value))}></input>
+              </div>
+              <div className='slider'>
+                <div>Tags</div>
+                  <select value={selected} onChange={(e) => setSelected(e.target.value)}>
+                    <option value="apple">Apple</option>
+                    <option value="banana">Banana</option>
+                    <option value="orange">Orange</option>
+                  </select>
+                </div>
               <div>
-                <label>
-                  Has appeared since
-                  <input
-                    type="date"
-                    value={date}
-                    onChange={(e) => setDate(e.target.value)}
-                    required
-                  />
-                </label>
-            </div>
+                Has appeared since
+                <input type="date" value={date} required
+                  onChange={(e) => setDate(e.target.value)}/>
+              </div>
             </div>
             <div className='chart-item'>
               <Pie threshold={0}></Pie> 
