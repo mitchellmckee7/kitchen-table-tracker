@@ -72,7 +72,7 @@ Stores tags associated with individual games.
 | Column | Type | Description |
 | --- | --- | --- |
 | `id` | INT (PK) | Primary key |
-| `gameId` | INT (FK) | References `Games.id` |
+| `game` | INT (FK) | References `Games.id` |
 | `name` | VARCHAR | Tag name |
 
 ### Database Relationships

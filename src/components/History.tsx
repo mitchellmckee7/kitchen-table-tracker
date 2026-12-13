@@ -193,6 +193,7 @@ function History({ Games, onSave }: Props) {
           <div className='match-item-header'>
             <div>{game.calendar.split('T')[0]}</div>
             <div>{game.minutes} minutes</div>
+            <button className='delete-btn' onClick={() => handleDeleteGame(game.id)}>...</button>
             <button className='delete-btn' onClick={() => handleDeleteGame(game.id)}>X</button>
           </div>
           <div className='players-container'>
